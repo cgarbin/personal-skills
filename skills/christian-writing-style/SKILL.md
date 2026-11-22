@@ -1,7 +1,7 @@
 ---
 name: christian-writing-style
 description: >-
-  Apply Christian Garbin's writing style to prose under his name: papers, abstracts, systematic reviews, dissertation chapters, blog posts, tutorials, READMEs, ADRs, docs, emails, commit messages, PR descriptions, code comments, docstrings. Use it whenever he asks to write, draft, edit, fill in, or clean up any of those, including an empty README or a doc that has grown messy, even when he says nothing about style. Not for mechanical edits to a markdown file that need no prose judgment, such as aligning table pipes or inserting a table of contents.
+  Apply Christian Garbin's writing style to prose under his name: papers, abstracts, systematic reviews, dissertation chapters, blog posts, tutorials, READMEs, ADRs, docs, emails, slide decks and presenter's notes, commit messages, PR descriptions, code comments, docstrings. Use it whenever he asks to write, draft, edit, fill in, or clean up any of those, including an empty README or a doc that has grown messy, even when he says nothing about style. Not for mechanical edits to a markdown file that need no prose judgment, such as aligning table pipes or inserting a table of contents.
 ---
 
 # Christian Garbin's Writing Style
@@ -16,6 +16,7 @@ The registers below share one voice and differ in formality. Route first, read t
 | Blog and informal | Blog post, tutorial, explanation, README, ADR, project documentation, email, social media. Audience is practitioners, developers, or the general public. Prompts like "write a post about..." or "explain..." | `references/blog.md` |
 | Academic and formal | Paper, review, abstract, dissertation chapter, submission. Mentions a journal, conference, or peer review. Audience is academic researchers or reviewers. Format needs a methods section, literature review, or PRISMA diagram. Prompts like "write a paper about..." or "draft a review of..." | `references/academic.md` |
 | Blended | A venue between the two. IEEE Potentials articles are journal-published and written for students, more accessible than a Springer paper and more structured than a blog post | Both reference files |
+| Presentation | Slide deck, talk, presenter's notes, a meeting walkthrough of a paper or project. Prompts like "make a presentation about..." or "put together slides for..." | `references/presentations.md`, and `references/blog.md` for presenter's notes |
 
 In the blended register, take structure and citations from academic and tone from blog.
 
