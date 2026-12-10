@@ -70,7 +70,7 @@ A body is what is left over, the fact no comment can state:
 
 - Why something was removed. Deleted code has nowhere to put a comment.
 - Why the change has no observable effect, when the diff looks like it should have one.
-- A fact about the change as an event: the run the numbers came from, the report behind a revert.
+- A fact about the change as an event: the run the numbers came from, the report that prompted a revert.
 
 Nothing else earns a body.
 

@@ -72,7 +72,7 @@ An abstraction standing in for a specific thing makes the reader do the decoding
 
 - **Framing vocabulary standing in for the specific thing**: "stack," "arm," "frontier," "axes," "lever," "downstream," "load-bearing," "land," "carry." "Our retrieval stack" → "our retrieval pipeline". "The temporal axis" → "time of note creation". "Downstream analysis" → "Phase 2 analysis" or "the audit step". "The comment is load-bearing" → "the comment is the only place the constraint is written down", naming what breaks without it. "Files land at X" → "files are written to X". "The comment carries the constraint" → "states the constraint".
 - **"Hold"** for what a file or a dataset contains ("the cohort holds 116 admissions"). Use "has" or "contains". "Hold" is right for staying steady ("recall holds to the longest admissions") and for keeping something back.
-- **"Bear"** for how one fact relates to another ("their evaluation bears on leakage"). Name the relation: "could have caught leakage." "Bears out" is "confirms." "Bear in mind" opens a sentence that states the fact without it.
+- **"Bear" and "behind"** for how one fact relates to another ("their evaluation bears on leakage", "the value behind each step", "the differences behind the admissions"). Name the relation: "could have caught leakage", "the setting each step uses", "the differences that account for the admissions". "Bears out" is "confirms." "Bear in mind" opens a sentence that states the fact without it. "The reason behind" stays, since "reason" already names the relation. "Falls behind" and "behind schedule" keep their usual sense and stay.
 - **A statistic standing in for the quantity it measures.** "Llama's median is the fastest at every stratum" makes the reader ask "median of what?", then guess from "fastest" that it might be time. Write "Llama's generation time". The statistic is not the wrong word. It is in the slot the quantity belongs in.
 - **An artifact standing in for what it shows.** A table, row, column, line, curve, or cell cannot do what a quantity does. The test is whether the artifact can literally take the verb. A table can list the strata. A row cannot move recall. An artifact that passes the test still names what it plots: "so the lines cross" → "so the memory curves cross". One that fails is replaced: "This table is the limit of the model" → "Input utilization is the limit of the model".
 - **A bare ordinal or position.** "the least memory below the first crossing and the most above the second" sends the reader back to map two ordinals onto two numbers in the previous sentence. Write "the least memory up to about 14,000 tokens and the most above about 38,000". When no name exists, supply the noun the ordinal counts: "The third survives" → "The third failure mode survives".
@@ -188,7 +188,7 @@ A fix confined to a sentence or two goes in directly. Anything larger is a revie
 
 ## Before you finish
 
-Run the mechanical scan on every file you wrote or edited, and fix what it finds. It catches what survives a careful draft, naming each check it fires and the rule behind it.
+Run the mechanical scan on every file you wrote or edited, and fix what it finds. It catches what survives a careful draft, naming each check it fires and the rule that check cites.
 
 ```bash
 ~/.claude/skills/text-review/scripts/scan.py draft.md README.md loader.py

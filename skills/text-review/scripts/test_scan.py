@@ -253,6 +253,29 @@ class BearHandoff(Scanned):
                 self.assertEqual(len(self.hits(line, "concrete-thing")), 1)
 
 
+class RelationBehind(Scanned):
+    """Each skip keeps a sense the rule allows: a position ("falls behind"), an
+    idiom ("behind schedule"), or a noun that names the relation ("the reason
+    behind")."""
+
+    def test_fires_on_a_relation(self):
+        for line in ("The steps, with the value behind each.",
+                     "It reports the two design differences behind the admissions."):
+            with self.subTest(line=line):
+                self.assertEqual(len(self.hits(line, "relation-behind")), 1)
+
+    def test_allowed_senses_stay_quiet(self):
+        for line in ("The cohort build ran behind schedule.",
+                     "The work behind the scenes took a week.",
+                     "Llama falls behind Qwen near 35,000 tokens.",
+                     "Llama fell behind Qwen.", "Llama would fall behind Qwen.",
+                     "The reason behind the operation is not visible.",
+                     "The reasoning behind each check is in the script.",
+                     "The rationale behind the cap is memory."):
+            with self.subTest(line=line):
+                self.assertEqual(self.hits(line, "relation-behind"), [])
+
+
 class Semicolon(Scanned):
     """The rule is about a clause join. Markup holds semicolons of its own."""
 

@@ -36,6 +36,7 @@ These are tagged `TEST` because reporting them raw would bury the real findings.
 | `long-sentence` | A sentence that runs long because it enumerates is doing its job. |
 | `unquantified` | "a few paragraphs" labels a case instead of measuring one. |
 | `possession-verb` | A reader left holding evidence is the idiom. |
+| `relation-behind` | "Behind a demographics prefix" is a position, and "the observation behind it" stays when the next clause names the observation. |
 | `pointer` | "those that read the discharge summary" points at a group the same sentence names, and "the former CEO" means previous. |
 | `feeling-word` | One per piece is fine when the reaction is itself information, and the script cannot count across a document. |
 | `comma-so` | "A retriever can only pick records, so no retriever can deliver more" keeps its comma, since a reader would doubt "no retriever can deliver more" without the first clause. |

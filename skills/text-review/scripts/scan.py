@@ -348,6 +348,15 @@ PROSE_CHECKS = [
           "name the relation: \"the evaluation bears on leakage\" is \"could have "
           "caught leakage\". \"Bears out\" is \"confirms\", and \"bear in mind\" "
           "is filler", CONCRETE),
+    # A TEST, unlike relation-verb, because "the observation behind it" stays
+    # when the next clause names the observation. "The reason behind" is
+    # skipped because the noun already names the relation.
+    Check("relation-behind", r"(?i)(?<!falls )(?<!fall )(?<!fell )(?<!reason )"
+                             r"(?<!reasons )(?<!reasoning )(?<!rationale )\bbehind\b"
+                             r"(?!\s+(?:schedule|the scenes)\b)", "TEST",
+          "a relation, or a position? Name the relation: \"the value behind each "
+          "step\" is \"the setting each step uses\", \"the differences behind the "
+          "admissions\" is \"that account for\". \"Behind a prefix\" stays", CONCRETE),
     Check("vague-quantifier", r"(?i)\b(?:elevated|tighten)\b|various factors|had issues",
           "REWRITE",
           "give the number, or name what went wrong", CONCRETE),
