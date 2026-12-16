@@ -35,10 +35,14 @@ def replace_description(skill_md: str, description: str) -> str:
     parts = skill_md.split("---", 2)
     if len(parts) < 3 or parts[0].strip():
         raise ValueError("SKILL.md does not open with a --- frontmatter block")
-    if re.search(r"^description:\s*[>|]", parts[1], re.MULTILINE):
-        raise ValueError("description uses a block scalar, which this cannot rewrite")
-    new, n = re.subn(r"^description: .*$", f"description: {description}",
-                     parts[1], count=1, flags=re.MULTILINE)
+    # Write the variant as a ">-" block. On one line, a ": " in the text,
+    # as in "under his name: papers", breaks the YAML.
+    block = f"description: >-\n  {description}\n"
+    new, n = re.subn(r"^description:[ \t]*[>|][-+]?[ \t]*\n(?:[ \t]+.*\n?)*",
+                     lambda _: block, parts[1], count=1, flags=re.MULTILINE)
+    if n == 0:
+        new, n = re.subn(r"^description: .*\n?", lambda _: block,
+                         parts[1], count=1, flags=re.MULTILINE)
     if n != 1:
         raise ValueError("no single-line description field in the frontmatter")
     return "---".join([parts[0], new, parts[2]])
