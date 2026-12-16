@@ -12,10 +12,11 @@
         "No emojis",
         "No marketing or hype words (revolutionary, game-changing, seamless, powerful, simply, easily, blazing)",
         "No filler openers or metacommentary (it is worth noting, it is important to note, in today's)",
-        "Opens with a hook (question, scenario, or concrete problem), not throat-clearing",
+        "Opens on the concrete problem, not throat-clearing",
         "Names concrete mechanisms for the divergence rather than 'various factors'",
         "Hedges each claim once rather than stacking hedges",
-        "Acknowledges at least one limit of the experiment or of the conclusion"
+        "Acknowledges at least one limit of the experiment or of the conclusion",
+        "Cites no source the user did not provide (a [cite] placeholder is fine)"
       ],
       "files": []
     },
@@ -36,7 +37,8 @@
         "Names the mechanism with a precise term instead of a vague framing",
         "Ends with at most one signpost clause describing what the subsection does",
         "Uses 'we' rather than 'I'",
-        "Per-model trend qualifiers are not stacked under the opening claim"
+        "Per-model trend qualifiers are not stacked under the opening claim",
+        "The closing signpost does not reuse the academic.md example's wording ('separates ... and characterizes')"
       ],
       "files": []
     },
@@ -74,6 +76,30 @@
         "Each ruled-out cause states what ruled it out",
         "No editorial close-out as the final sentence of a paragraph",
         "Distinguishes the measurement change (grader prompt) from the possible real regression (new corpus)"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "readme",
+      "prompt": "Fill in the README for my repo obsidian-rag-eval, it's empty right now. It's a Python CLI that evaluates retrieval over an Obsidian vault. You give it the vault folder and a questions file (JSONL, one question per line with the paths of the notes that answer it). `rag-eval index <vault>` builds a Chroma index using nomic-embed-text through Ollama. `rag-eval run questions.jsonl` retrieves for each question and writes recall@k and hit@k per question to a CSV. Flags for run: --k (int, default 10), --out (path, default results.csv), --model (str, default nomic-embed-text). Needs Python 3.11 and Ollama running locally with nomic-embed-text pulled. Install with `pip install -e .` in a venv. It only scores retrieval for now, it doesn't grade answers. Planned: answer grading with a local model, and a report comparing runs.",
+      "assertions": [
+        "No em-dashes anywhere in the prose",
+        "No semicolons used to join independent clauses in prose",
+        "US spelling throughout (analyze, behavior, modeling, color, center, defense)",
+        "No emojis",
+        "No marketing or hype words (revolutionary, game-changing, seamless, powerful, simply, easily, blazing)",
+        "No filler openers or metacommentary (it is worth noting, it is important to note, in today's)",
+        "The first sentence says what the project is",
+        "Usage comes before any design or background section",
+        "Headers use sentence case",
+        "Headers name the task the reader came to do (for example, 'Indexing the vault')",
+        "Each code block has a lead-in sentence that says what the block does",
+        "The run flags appear in a table with type, default, and description",
+        "States that answers are not graded yet, as a limitation",
+        "Planned work appears as a - [ ] checklist at the end",
+        "No opening hook, rhetorical question, or 'Why does this matter?' header",
+        "Invents no commands, flags, or features beyond those in the prompt"
       ],
       "files": []
     }
