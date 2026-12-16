@@ -146,6 +146,9 @@ Side commentary is not the same as personal voice, which `references/informal.md
 - Filler openers ("In today's rapidly evolving world...", "As we all know...").
 - Single-word paragraph leads that label the paragraph instead of stating its point ("Interpretation.", "Discussion.").
 - British spelling. Use US: *analyze*, *color*, *behavior*, *modeling*, *-ize*, *center*, *defense*.
+- Title Case headings. Use sentence case: "Preparing the environment", "When are squares not squares?". A journal's style overrides.
+- Dropping the serial comma. Write "parse, split, and index".
+- Numerals for one through nine. Write "three models", then numerals from 10: "65 of 67". Measurements, percentages, versions, labels, and values in code or tables stay numerals: "5 ms", "97%", "Python 3.9", "Phase 2".
 - Em-dashes in his own writing. Use periods or parentheses unless Christian uses one first in the conversation.
 - Joining two independent clauses with a semicolon or with a comma and "and". Each clause takes its own sentence ("The model converged. The loss plateaued at 0.3."). "But" and "for" stay. A compound predicate is one clause and stays whole ("The script reads the artifact and writes the scores beside it").
 - Tracking parameters in links, such as the `?utm_source=chatgpt.com` on a link copied from a chat. Drop the `utm_` parameters and keep the rest of the URL.

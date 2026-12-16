@@ -35,7 +35,7 @@ These documents take no opening hook, no roadmap, no rhetorical questions, and n
 
 ## Formatting
 
-- Sentence-case headers named for the task, often a gerund: "Preparing the environment", "Configuring the tool", "Running the tool as a container".
+- Headers named for the task, often a gerund: "Preparing the environment", "Configuring the tool", "Running the tool as a container".
 - Numbered lists for steps. Bullets for parallel items. A table when each item has three or more attributes, such as command-line flags with type, default, and description.
 - Inline links with descriptive text. "here" as link text tells the reader nothing about the target.
 - A diagram when the reader needs to see a structure that prose would walk through step by step: a pipeline, how components connect, a sequence of calls, the states of a process.
