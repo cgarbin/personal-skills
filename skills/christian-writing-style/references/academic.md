@@ -1,6 +1,6 @@
 # Academic and formal register
 
-For journal papers, conference papers, systematic reviews, dissertation chapters, abstracts, grant proposals.
+For journal papers, conference papers, systematic reviews, dissertation chapters, abstracts.
 
 Read this alongside the common foundation in SKILL.md. Nothing here licenses what the common foundation bans.
 

@@ -45,7 +45,7 @@ These are tagged `TEST` because reporting them raw would bury the real findings.
 
 Both are `REWRITE`, so no test applies.
 
-`contrastive-voice` has no test because the rule governs the phrasing. An informative contrast is still restated. On a manuscript arguing by elimination, 91 of them had to be. The judgment about a contrastive tail belongs to `side-commentary`, whose stems reach the tails this pattern misses.
+`contrastive-voice` has no test because the rule applies even when the contrast tells the reader something. Arguments that rule out alternatives one by one produce these contrasts in bulk. The judgment about a contrastive tail belongs to `side-commentary`, whose stems reach the tails this pattern misses.
 
 A repo can mandate a contrastive comment in SQL (**code-comments** rule 10). `contrastive-voice` flags it anyway. Whether the repo mandates one is in its AGENTS.md, which no pattern reads.
 

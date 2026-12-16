@@ -76,7 +76,7 @@ An abstraction standing in for a specific thing makes the reader do the decoding
 - **An artifact standing in for what it shows.** A table, row, column, line, curve, or cell cannot do what a quantity does. The test is whether the artifact can literally take the verb. A table can list the strata. A row cannot move recall. An artifact that passes the test still names what it plots: "so the lines cross" → "so the memory curves cross". One that fails is replaced: "This table is the limit of the model" → "Input utilization is the limit of the model".
 - **A bare ordinal or position.** "the least memory below the first crossing and the most above the second" sends the reader back to map two ordinals onto two numbers in the previous sentence. Write "the least memory up to about 14,000 tokens and the most above about 38,000". When no name exists, supply the noun the ordinal counts: "The third survives" → "The third failure mode survives".
 - **Vague quantifiers where a number exists.** "Latency was elevated" → give the value. "Various factors" → name them. "The system had issues" → name what went wrong. "Tighten grading" → say which metric moved and by how much. "Recovers a small fraction of those concepts" → give the fraction. Beside a table that prints the value, the label is the right form and the number stays in the table (Tables and the prose beside them).
-- **Coining a phrase when the document already supplies one.** When a passage reads badly, take the wording from its own tables, captions, bullets, and defined terms before inventing anything. Rewriting one sentence more than twice means the wording is already somewhere in the document.
+- **Coining a phrase when the document already supplies one.** When a passage reads badly, take the wording from its own tables, captions, bullets, and defined terms before inventing anything. After two rewrites of one sentence, look for the wording in the document.
 
 ### Point at a noun
 
@@ -112,7 +112,7 @@ He does not write "X rather than Y" or "X, not Y". Restate as a positive claim a
 - "What disqualifies a path is whose server holds the record, not whose weights run on it" becomes "Where the record goes is what rules a path out."
 - "does not answer this, and the reason is legal rather than technical" becomes "does not answer this."
 
-The rule governs the phrasing, so an informative contrast is still restated. One sweep of a dissertation arguing by elimination restated 91 of them. Fix every instance in the passage. A flagged one is a sample.
+The rule applies even when the contrast tells the reader something. Rewrite it as a positive claim. Arguments that rule out alternatives one by one produce these contrasts in bulk. When a review flags one, fix every contrast in the passage.
 
 A plain negation is a different thing and stays: "Low recall is not a retrieval problem" asserts something, where "X, not Y" only points away from Y.
 
