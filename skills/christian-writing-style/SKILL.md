@@ -16,12 +16,12 @@ The registers below share one voice and differ in formality. Route first, read t
 | Informal | Blog post, tutorial, explanation, social media. Audience is practitioners, developers, or the general public. Prompts like "write a post about..." or "explain..." | `references/informal.md` |
 | Technical | README, ADR, project documentation, email, PR description, a docstring past two or three sentences. The reader came to do a task: install, run, decide, review. Prompts like "fill in the README" or "write an ADR for..." | `references/technical.md` |
 | Academic and formal | Paper, review, abstract, dissertation chapter, submission. Mentions a journal, conference, or peer review. Audience is academic researchers or reviewers. Format needs a methods section, literature review, or PRISMA diagram. Prompts like "write a paper about..." or "draft a review of..." | `references/academic.md` |
-| Blended | A venue between academic and informal. IEEE Potentials articles are journal-published and written for students, more accessible than a Springer paper and more structured than a blog post | Both reference files |
+| Blended | A venue between academic and informal. IEEE Potentials articles are journal-published and written for students, more accessible than a Springer paper and more structured than a blog post | `references/academic.md` and `references/informal.md` |
 | Presentation | Slide deck, talk, presenter's notes, a meeting walkthrough of a paper or project. Prompts like "make a presentation about..." or "put together slides for..." | `references/presentations.md`, and `references/informal.md` for presenter's notes |
 
 In the blended register, take structure and citations from academic and tone from informal.
 
-**When in doubt:** ask.
+**When the register is unclear:** decide by what the reader does next. A reader who acts on the document (installs, runs, decides, reviews) gets the technical register. A reader who learns from it gets the informal register. Ask only when the venue sets the structure, such as a paper whose target journal is unknown, or a piece that could be academic or blended.
 
 ---
 
