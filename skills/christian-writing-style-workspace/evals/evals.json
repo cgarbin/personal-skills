@@ -35,7 +35,7 @@
         "Prose does not quote the pooled value 0.54 as the opening claim",
         "References the table explicitly rather than reproducing it",
         "Names the mechanism with a precise term instead of a vague framing",
-        "Ends with at most one signpost clause describing what the subsection does",
+        "The signpost is short, and every step it names is something the subsection does",
         "Uses 'we' rather than 'I'",
         "Per-model trend qualifiers are not stacked under the opening claim",
         "The closing signpost does not reuse the academic.md example's wording ('separates ... and characterizes')"

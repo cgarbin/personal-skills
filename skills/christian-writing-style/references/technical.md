@@ -14,7 +14,7 @@ Plain and direct. The reader wants to finish the task and get back to work.
 - **Candor about rough edges.** Name a workaround as a workaround: "It's a hackish workaround to not having proper packaging." Keep one the author already wrote. Do not add one to sound like him.
 - **Limitations where they apply.** "Note a limitation of this process:" followed by the limitation, in the section it affects.
 - **A date on a time-sensitive fact.** "At this time (November 2023), ..."
-- **Only the commands, flags, and behavior the user or the code gives.** A reader runs what the README says. Mark a guess as one, such as an HTML comment asking to confirm the field names.
+- **Only the commands, flags, and behavior the user or the code gives.** A reader runs what the README says. Mark a guess as one, with an HTML comment asking him to confirm it.
 
 These documents take no opening hook, no roadmap, no rhetorical questions, and no "Why does this matter?" header.
 
@@ -32,7 +32,7 @@ These documents take no opening hook, no roadmap, no rhetorical questions, and n
 - A lead-in sentence before a block says what the block does: "Run the following commands to set up the Python environment."
 - In a numbered list of steps, the command leads and its purpose follows a colon: "`./preprocess/get_docs.sh docs`: Copy the documentation XML files..."
 - Comments inside a block label platform variants and expected results: `# Linux, Mac, GitBash`, `# Should display 3.9 or newer`.
-- Show the expected result when the reader needs it to confirm the step worked: "`docker ps` should show two new containers running." The check uses a command the user or the code gives. Without one, leave the check out.
+- Show the expected result when the reader needs it to confirm the step worked: "`docker ps` should show two new containers running."
 
 ## Formatting
 

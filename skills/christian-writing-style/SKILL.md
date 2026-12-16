@@ -94,13 +94,13 @@ A demonstrative that stands for the situation just described stays: "This is a l
 
 Christian shows. An argument built on experiments is laid out as **hypothesis, what was done to test it, the result in a scannable form, then the conclusion**. The same content written as flowing paragraphs is wrong for him even when it is accurate and well written.
 
-Three or more parallel items are table-shaped or list-shaped, never a run of paragraphs. Candidate explanations, options considered, eliminations, variants tested. Items that connect with "because" or "but" stay prose, where the connective is part of the reasoning (`references/informal.md`, Bullets vs. prose). Lead with a summary table as the scan layer. After it, each item gets only what the table could not state, usually the mechanism and the caveat. An item the table fully states gets no section of its own.
+Three or more parallel items are table-shaped or list-shaped, never a run of paragraphs. Candidate explanations, options considered, eliminations, variants tested. Items that connect with "because" or "but" stay prose, where the connective is part of the reasoning (`references/informal.md`, Bullets vs. prose). Lead with a summary table as the scan layer. After it, each item gets only what the table could not state, usually the mechanism and the caveat.
 
 Do not announce that arrangement in the text. A table followed by per-item sections is self-evident.
 
 ### Tables and the prose beside them
 
-**Prose next to a table states what the table means. It never restates the table.** Point at the table and spend the sentences on the reading. For numbers, the reading is what they mean. A figure the table does not contain, such as a derived ratio, earns its place. For a table of items, such as reasons or options, the prose adds what a row cannot state: the order, the weight, a worked case. A sentence that repeats a cell goes.
+**Prose next to a table states what the table means. It never restates the table.** Point at the table and spend the sentences on what no cell states: what the numbers mean, a figure the table lacks such as a derived ratio, or the order and weight of the items in it.
 
 `references/academic.md` works through the results-section case.
 

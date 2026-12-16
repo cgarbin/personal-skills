@@ -17,7 +17,7 @@ More formal register, same core qualities of clarity, honesty, practical groundi
 
 Longer than blog but still clear. Break complex ideas across multiple sentences.
 
-- Clear topic sentences that state the content: "Three families of methods address these challenges, each trading coverage for precision differently." A sentence that announces the section instead ("In this section, we review...") is the one signpost clause below. SKILL.md's classic style rule holds everywhere else.
+- Clear topic sentences that state the content: "Three families of methods address these challenges, each trading coverage for precision differently." A sentence that announces the section instead ("In this section, we review...") is the short signpost below. SKILL.md's classic style rule holds everywhere else.
 - Specific numbers: "Of the 48 papers, 42 (87.5%) used structured data from electronic health records."
 - Hedged conclusions: "These results suggest that... however, further research is needed to..."
 - Transitions that summarize what was just covered and preview what's next.
@@ -57,7 +57,7 @@ The common foundation states the rule: prose next to a table says what the table
 
 **Name the mechanism with the precise term.** "This number is confounded with the task" beats "it holds two different problems," which needs two more sentences to decode. When the audience knows a defined term, use it. A plain paraphrase pushes the decoding onto the reader.
 
-**One signpost clause.** A single clause that says what the section does is enough: "This section compares the three scanners on images with motion artifacts." Each clause after it pads the sentence. A third clause is usually where an inaccuracy creeps in, because it describes something the section does not quite do.
+**Keep the signpost short.** One clause that says what the section does is enough: "This section compares the three scanners on images with motion artifacts." Each step added to it pads the sentence and is one more claim about the section to get right. The later steps are usually where an inaccuracy creeps in.
 
 ### Before and after
 
@@ -79,7 +79,7 @@ After:
 2. **Names the confound.** One clause with a defined term replaces three sentences of framing.
 3. **Quotes the wrong reading and rejects it** ("cannot be interpreted as 'the models have failed'") instead of half-asserting it and then retracting.
 4. **Keeps the plural.** The before opens on "these models" and slips to "the model's input."
-5. **Keeps one signpost clause.** The before has three. Its last clause was also inaccurate: the section tests alternative explanations for the gap.
+5. **Keeps the signpost short.** The before names three steps. Its last step was also inaccurate: the section tests alternative explanations for the gap.
 6. **Names what it characterizes.** "The second" sends the reader back to work out which property is meant. The after names it.
 
 The second paragraph is gone entirely. Per-model trend qualifiers belong in the table caption or in the section that owns the trend. Under the opening claim they bury it.
