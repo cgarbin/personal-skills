@@ -55,9 +55,9 @@ Longer than blog but still clear. Break complex ideas across multiple sentences.
 
 The common foundation states the rule: prose next to a table says what the numbers mean and never restates them. Two habits travel with it in results sections.
 
-**Name the mechanism with the precise term.** "This number is confounded with the task" beats "it holds two different problems," which needs two more sentences to decode. When a defined technical term exists, a vague framing is not humility, it is work pushed onto the reader.
+**Name the mechanism with the precise term.** "This number is confounded with the task" beats "it holds two different problems," which needs two more sentences to decode. When the audience knows a defined term, use it. A plain paraphrase pushes the decoding onto the reader.
 
-**One signpost clause.** "This section separates the two and characterizes the second" is enough. Adding "and then tests whether it is real" pads it. A third clause is usually where an inaccuracy creeps in, because it describes something the section does not quite do.
+**One signpost clause.** "This section separates the two properties and characterizes the property of the models" is enough. Adding "and then tests whether it is real" pads it. A third clause is usually where an inaccuracy creeps in, because it describes something the section does not quite do.
 
 ### Before and after
 
@@ -71,15 +71,16 @@ Before:
 
 After:
 
-> Concept recall is low in all three models, as shown in Table [ref]. However, this number cannot be interpreted as "the models have failed" because it is confounded with the task. Most of the concepts that the models miss were never in their input, which is a property of the task. Of the concepts that were there, the models produce about a third, which is a property of the models. This section separates the two and characterizes the second.
+> Concept recall is low in all three models, as shown in Table [ref]. However, this number cannot be interpreted as "the models have failed" because it is confounded with the task. Most of the concepts that the models miss were never in their input, which is a property of the task. Of the concepts that were there, the models produce about a third, which is a property of the models. This section separates the two properties and characterizes the property of the models.
 
-Five differences, and **the transferable content is these five. The wording is disposable.** A results paragraph with no two-way confound to separate should look nothing like this one.
+**Apply the differences below to your own paragraph. Do not reuse this example's wording.** A results paragraph with no two-way confound to separate should look nothing like this one.
 
 1. **Points at the table instead of quoting a number from it.** The table has the per-model figures. A pooled figure in the prose makes the reader reconcile two presentations of one fact. It reads as a discrepancy.
 2. **Names the confound.** One clause with a defined term replaces three sentences of framing.
 3. **Quotes the wrong reading and rejects it** ("cannot be interpreted as 'the models have failed'") instead of half-asserting it and then retracting.
 4. **Keeps the plural.** The before opens on "these models" and slips to "the model's input."
 5. **Stops one clause earlier.** The dropped clause was also inaccurate: the section tests alternative explanations for the gap.
+6. **Names what it separates.** "The two" and "the second" send the reader back to rebuild both properties. The after names them.
 
 The second paragraph is gone entirely. Per-model trend qualifiers belong in the table caption or in the section that owns the trend. Under the opening claim they bury it.
 
