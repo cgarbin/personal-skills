@@ -179,7 +179,12 @@ Two signs the description is not the problem:
 - Two differently worded descriptions fail the same queries.
 - Trigger rates sit at 0 or 1 with nothing in between. A rate in the middle means wording still has room to move it.
 
-A line in `agents-md/AGENTS.md` naming the skill looks like a way around this, since that file is in context for every session. Tested on one skill, it changed nothing. The queries that scored zero still scored zero with the line in place. The work produced with it was no better and had about twice the commentary. Treat the queries you cannot reach as out of reach.
+A line in `agents-md/AGENTS.md` that names the skill can reach the queries a description cannot, since that file is in context for every session. It worked for one skill and failed for another.
+
+- **christian-writing-style:** a line under Writing that lists the kinds of prose to load the skill for, and the edits to skip it for, raised the trigger eval from 15 to 21 of 21 queries. Each query got the same, correct result in all five runs. The first version of the line had no skip list and loaded the skill for a changelog update.
+- **code-comments:** a line inside the coding rules changed nothing. The queries that scored zero still scored zero. The work produced with the line was no better and had about twice the comment volume.
+
+Before keeping a line, measure the work produced with it as well as the trigger rate.
 
 ## External skills
 

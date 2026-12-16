@@ -26,7 +26,7 @@ When I ask for feedback, be critical. Honest assessment over validation. Don't s
 
 # Writing
 
-Load the christian-writing-style skill before writing or editing prose: papers, posts, READMEs, ADRs, docs, PR descriptions, emails. Add new writing rules to the skill.
+Load the christian-writing-style skill before writing or editing prose: papers, posts, READMEs, ADRs, docs, PR descriptions, emails. Skip it for edits that need no prose judgment, such as a version bump, changelog entries copied from commit subjects, or a table of contents. Add new writing rules to the skill.
 
 # Code
 
