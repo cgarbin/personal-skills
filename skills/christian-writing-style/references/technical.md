@@ -14,6 +14,7 @@ Plain and direct. The reader wants to finish the task and get back to work.
 - **Candor about rough edges.** Name a workaround as a workaround: "It's a hackish workaround to not having proper packaging." Keep one the author already wrote. Do not add one to sound like him.
 - **Limitations where they apply.** "Note a limitation of this process:" followed by the limitation, in the section it affects.
 - **A date on a time-sensitive fact.** "At this time (November 2023), ..."
+- **Only the commands, flags, and behavior the user or the code gives.** A reader runs what the README says. Mark a guess as one, such as an HTML comment asking to confirm the field names.
 
 These documents take no opening hook, no roadmap, no rhetorical questions, and no "Why does this matter?" header.
 

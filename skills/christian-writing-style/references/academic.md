@@ -53,11 +53,11 @@ Longer than blog but still clear. Break complex ideas across multiple sentences.
 
 ## Writing the prose beside a results table
 
-The common foundation states the rule: prose next to a table says what the numbers mean and never restates them. Two habits travel with it in results sections.
+The common foundation states the rule: prose next to a table says what the table means and never restates it. Two habits travel with it in results sections.
 
 **Name the mechanism with the precise term.** "This number is confounded with the task" beats "it holds two different problems," which needs two more sentences to decode. When the audience knows a defined term, use it. A plain paraphrase pushes the decoding onto the reader.
 
-**One signpost clause.** "This section separates the two properties and characterizes the property of the models" is enough. Adding "and then tests whether it is real" pads it. A third clause is usually where an inaccuracy creeps in, because it describes something the section does not quite do.
+**One signpost clause.** A single clause that says what the section does is enough: "This section compares the three scanners on images with motion artifacts." Each clause after it pads the sentence. A third clause is usually where an inaccuracy creeps in, because it describes something the section does not quite do.
 
 ### Before and after
 

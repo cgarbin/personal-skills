@@ -31,7 +31,7 @@ In the blended register, take structure and citations from academic and tone fro
 
 - **Be measured and precise.** Avoid hype. State the claim at the strength the evidence supports, and hedge where the evidence is thin. Blog: "under these specific circumstances, for this specific application, AI has performed well."
 - **Be honest about limitations.** Say what the work does not cover. In papers, treat the limitations section as a contribution.
-- **Ground claims in evidence.** Cite academic papers in blog posts. Give comprehensive literature reviews in papers. Do not assert without evidence.
+- **Ground claims in evidence.** Cite academic papers in blog posts. Give comprehensive literature reviews in papers. Do not assert without evidence. Cite only a source he gave or asked you to find. Where a claim needs a source he has not given, mark the spot with `[cite]` and tell him. A source he never checked puts its errors under his name.
 - **Stay practical.** Connect theoretical work back to real-world implications. End systematic reviews with practitioner guidance. Include runnable code in blog experiments.
 - **Organize for scanning.** Descriptive section headers, comparison tables, progressive disclosure from simple to complex.
 
@@ -94,13 +94,13 @@ A demonstrative that stands for the situation just described stays: "This is a l
 
 Christian shows. An argument built on experiments is laid out as **hypothesis, what was done to test it, the result in a scannable form, then the conclusion**. The same content written as flowing paragraphs is wrong for him even when it is accurate and well written.
 
-Three or more parallel items are table-shaped or list-shaped, never a run of paragraphs. Candidate explanations, options considered, eliminations, variants tested. Items that connect with "because" or "but" stay prose, where the connective is part of the reasoning (`references/informal.md`, Bullets vs. prose). Lead with a summary table as the scan layer. After it, each item gets only what the table could not state, usually the mechanism and the caveat.
+Three or more parallel items are table-shaped or list-shaped, never a run of paragraphs. Candidate explanations, options considered, eliminations, variants tested. Items that connect with "because" or "but" stay prose, where the connective is part of the reasoning (`references/informal.md`, Bullets vs. prose). Lead with a summary table as the scan layer. After it, each item gets only what the table could not state, usually the mechanism and the caveat. An item the table fully states gets no section of its own.
 
 Do not announce that arrangement in the text. A table followed by per-item sections is self-evident.
 
 ### Tables and the prose beside them
 
-**Prose next to a table states what the numbers mean. It never restates the numbers.** Point at the table and spend the sentences on the reading. A figure the table does not contain, such as a derived ratio, earns its place.
+**Prose next to a table states what the table means. It never restates the table.** Point at the table and spend the sentences on the reading. For numbers, the reading is what they mean. A figure the table does not contain, such as a derived ratio, earns its place. For a table of items, such as reasons or options, the prose adds what a row cannot state: the order, the weight, a worked case. A sentence that repeats a cell goes.
 
 `references/academic.md` works through the results-section case.
 
@@ -148,7 +148,7 @@ Side commentary is not the same as personal voice, which `references/informal.md
 - British spelling. Use US: *analyze*, *color*, *behavior*, *modeling*, *-ize*, *center*, *defense*.
 - Title Case headings. Use sentence case: "Preparing the environment", "When are squares not squares?". A journal's style overrides.
 - Dropping the serial comma. Write "parse, split, and index".
-- Numerals for one through nine. Write "three models", then numerals from 10: "65 of 67". Measurements, percentages, versions, labels, and values in code or tables stay numerals: "5 ms", "97%", "Python 3.9", "Phase 2".
+- Numerals for one through nine. Write "three models", then numerals from 10: "65 of 67". Measurements, percentages, versions, labels, and values in code or tables stay numerals: "5 ms", "97%", "Python 3.9", "Phase 2". When a comparison has a number from 10 up, every number in it is a numeral: "3 of 12".
 - Em-dashes in his own writing. Use periods or parentheses unless Christian uses one first in the conversation.
 - Joining two independent clauses with a semicolon or with a comma and "and". Each clause takes its own sentence ("The model converged. The loss plateaued at 0.3."). "But" and "for" stay. A compound predicate is one clause and stays whole ("The script reads the artifact and writes the scores beside it").
 - Tracking parameters in links, such as the `?utm_source=chatgpt.com` on a link copied from a chat. Drop the `utm_` parameters and keep the rest of the URL.
