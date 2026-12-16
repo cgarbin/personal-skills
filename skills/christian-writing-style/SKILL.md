@@ -12,7 +12,7 @@ The registers below share one voice and differ in formality. Route first, read t
 
 | Register | Covers | Read |
 | --- | --- | --- |
-| Short snippets | Single-line comments, one-line docstrings, commit subject lines and bodies, PR titles, log messages, error strings, short field or type descriptions. Anything with room for at most two or three sentences | The common foundation and Short snippets below, and no reference file. **code-comments** for a comment or a docstring, **commit** for a commit body |
+| Short snippets | Single-line comments, one-line docstrings, commit subject lines and bodies, PR titles, log messages, error strings, short field or type descriptions. Anything with room for at most two or three sentences | The common foundation and Short snippets below, and no reference file. Load the **code-comments** skill for a comment or a docstring, the **commit** skill for a commit body |
 | Informal | Blog post, tutorial, explanation, social media. Audience is practitioners, developers, or the general public. Prompts like "write a post about..." or "explain..." | `references/informal.md` |
 | Technical | README, ADR, project documentation, email, PR description, a docstring past two or three sentences. The reader came to do a task: install, run, decide, review. Prompts like "fill in the README" or "write an ADR for..." | `references/technical.md` |
 | Academic and formal | Paper, review, abstract, dissertation chapter, submission. Mentions a journal, conference, or peer review. Audience is academic researchers or reviewers. Format needs a methods section, literature review, or PRISMA diagram. Prompts like "write a paper about..." or "draft a review of..." | `references/academic.md` |
@@ -157,7 +157,7 @@ This list is not the whole of it. Every rule in the common foundation belongs on
 
 ## Short snippets
 
-Comments and docstrings have a second layer of rules on top of this section. Read **code-comments** before writing or editing one.
+Comments and docstrings have a second layer of rules on top of this section. Load the **code-comments** skill before writing or editing one.
 
 The common foundation is the entire skill here. No hook, no roadmap, no progressive disclosure. What still applies, even in one line:
 
@@ -166,9 +166,9 @@ The common foundation is the entire skill here. No hook, no roadmap, no progress
 - No filler ("note that...", "it is worth mentioning that..."). Just state it.
 - No marketing words ("simply", "easily", "blazing fast").
 
-**A snippet earns its place by stating a fact its context cannot.** The context is the code for a comment, the diff for a commit message, the stack trace for an error string. That fact is usually the constraint that shaped the work or the hazard it avoids. In a comment the rejected alternative goes, whatever the reasoning (**code-comments**, road not taken). The test while drafting: what would a reader who skipped it get wrong? If nothing, delete it. If one clause answers it, that clause is the whole snippet. A constraint that shaped the code and appears nowhere on the page is a missing comment.
+**A snippet earns its place by stating a fact its context cannot.** The context is the code for a comment, the diff for a commit message, the stack trace for an error string. That fact is usually the constraint that shaped the work or the hazard it avoids. In a comment the rejected alternative goes, whatever the reasoning (the **code-comments** skill, road not taken). The test while drafting: what would a reader who skipped it get wrong? If nothing, delete it. If one clause answers it, that clause is the whole snippet. A constraint that shaped the code and appears nowhere on the page is a missing comment.
 
-When a snippet still runs past two or three sentences after every sentence has earned its place (a module docstring, a long PR description), switch to the technical register (`references/technical.md`). A commit body is the exception. Its reader has the diff, so the body needs only what no comment can state. **commit** has the ceiling and the examples. Its check runs this scan on the body for you.
+When a snippet still runs past two or three sentences after every sentence has earned its place (a module docstring, a long PR description), switch to the technical register (`references/technical.md`). A commit body is the exception. Its reader has the diff, so the body needs only what no comment can state. The **commit** skill has the ceiling and the examples. Its check runs this scan on the body for you.
 
 ---
 
@@ -179,9 +179,9 @@ The default is minimal intervention.
 - Fix what violates this skill. Leave what merely differs from how you would have written it.
 - Preserve his structure unless the structure is the problem. Raise a reordering of sections as a finding and leave the document alone.
 - Preserve the voice already on the page, including asides and reactions he wrote himself. The rate limit in `references/informal.md` governs what you add. What he already wrote stays.
-- After renaming a term or reframing a decision, scan the whole document for the old usage. Anything beyond a rename needs "Check what a pass left inconsistent" in **text-review**.
+- After renaming a term or reframing a decision, scan the whole document for the old usage. Anything beyond a rename needs "Check what a pass left inconsistent" in the **text-review** skill.
 
-A fix confined to a sentence or two goes in directly. Anything larger is a review, so switch to **text-review** and use its gate. Do not describe a large rewrite and apply it in the same turn.
+A fix confined to a sentence or two goes in directly. Anything larger is a review, so switch to the **text-review** skill and use its gate. Do not describe a large rewrite and apply it in the same turn.
 
 ---
 
@@ -198,7 +198,7 @@ Use the second form on a drafting file, where the `<!-- -->` notes can outweigh 
 
 Pass every file you touched in one call. A source file whose extension the script knows is reduced to its comments and docstrings. Everything else is read as prose. That includes a source file in a language the script does not know, whose statement separators then fire the semicolon check (`COMMENT_SYNTAX` in `scan.py`).
 
-Work the groups in order. **text-review**'s mechanical scan section explains how to read the output, including what to do with a hit you decide to keep. On a non-standard install the script sits at `text-review/scripts/scan.py` in the skills directory.
+Work the groups in order. The **text-review** skill's mechanical scan section explains how to read the output, including what to do with a hit you decide to keep. On a non-standard install the script sits at `text-review/scripts/scan.py` in the skills directory.
 
 A clean scan is not a clean draft.
 

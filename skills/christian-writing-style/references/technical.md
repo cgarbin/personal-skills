@@ -24,7 +24,7 @@ These documents take no opening hook, no roadmap, no rhetorical questions, and n
 - **Project docs.** One page per task the reader came to do.
 - **Email.** The answer or the ask in the first sentence. Context follows.
 - **PR description.** What the change does and why, in the first sentence or two. Then what a reviewer needs to check it.
-- **Module or class docstring.** What the module does, in the first sentence. **code-comments** has the rest.
+- **Module or class docstring.** What the module does, in the first sentence. The **code-comments** skill has the rest.
 
 ## Commands and code
 
