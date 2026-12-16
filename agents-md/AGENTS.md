@@ -26,21 +26,7 @@ When I ask for feedback, be critical. Honest assessment over validation. Don't s
 
 # Writing
 
-Follow "The Sense of Style" (Pinker) as a general guide. When editing, look at structure and argument as well as grammar. If something is confusing or weak, say so and suggest how to strengthen it.
-
-## Academic writing
-
-- Preserve my voice. Don't academese-ify.
-- Flag but don't auto-fix: section numbering, table/figure reference mismatches, acronym consistency.
-- Point out structural issues (wrong section in roadmap, etc.). Don't silently fix.
-- Never hallucinate citations. Say when a reference is needed.
-- In Obsidian markdown, use Pandoc citation syntax: `[@key]`, `[@key, p. 42]`, `[-@key]` to suppress author.
-- For literature work: report only gaps and contradictions. Frame in terms of dissertation positioning.
-
-## Diagrams
-
-- On revisions, state concisely what changed and why.
-- Prefer Mermaid for pipeline and flow diagrams.
+Load the christian-writing-style skill before writing or editing prose: papers, posts, READMEs, ADRs, docs, PR descriptions, emails. Add new writing rules to the skill.
 
 # Code
 

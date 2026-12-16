@@ -12,6 +12,7 @@ More formal register, same core qualities of clarity, honesty, practical groundi
 - **"We" throughout.** Even in single-author work, never "I."
 - **Carefully hedged.** "The results suggest," "this may indicate," "one possible explanation is."
 - **Evidence-dense.** Nearly every substantive claim has a citation.
+- **Formal register, plain words.** When editing, keep his plain words. A Latinate synonym sounds more scholarly and reads no clearer.
 
 ## Sentence patterns
 
@@ -113,8 +114,14 @@ Even in formal work, connect findings to practice:
 - Dense throughout. Nearly every substantive paragraph cites a source.
 - Synthesize across sources. Describe what multiple papers agree on, where they diverge, and what the overall picture suggests.
 - Cite primary sources.
+- Never invent a citation. When a claim needs a reference and none is given, say so.
 - References formatted per the target journal's style.
 - In Obsidian markdown drafts, use Pandoc citation syntax: `[@smith2023temporal]`, `[@smith2023temporal, p. 42]`, `[@smith2023temporal; @jones2022ehr]`, `[-@key]` to suppress the author. Pandoc resolves these at compile time. Never write formatted references inline.
+
+## Editing a draft
+
+- Flag wrong section numbering, table and figure references that point at the wrong item, and inconsistent acronyms. Leave the fix to him.
+- In literature work, report only gaps and contradictions, framed by what they mean for the dissertation's position.
 
 ## Limitations sections
 

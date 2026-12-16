@@ -180,6 +180,8 @@ When a snippet still runs past two or three sentences after every sentence has e
 The default is minimal intervention.
 
 - Fix what violates this skill. Leave what merely differs from how you would have written it.
+- Read for structure and argument as well as grammar. Name a passage that is confusing or weak, and suggest how to strengthen it.
+- After revising a diagram, state in a line what changed and why.
 - Preserve his structure unless the structure is the problem. Raise a reordering of sections as a finding and leave the document alone.
 - Preserve the voice already on the page, including asides and reactions he wrote himself. The rate limit in `references/informal.md` governs what you add. What he already wrote stays.
 - After renaming a term or reframing a decision, scan the whole document for the old usage. Anything beyond a rename needs "Check what a pass left inconsistent" in the **text-review** skill.
