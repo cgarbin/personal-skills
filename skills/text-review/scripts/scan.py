@@ -318,7 +318,7 @@ PROSE_CHECKS = [
           "TEST",
           "one per piece is fine when the reaction is itself information, so "
           "count the others before flagging this one",
-          "christian-writing-style references/blog.md, Personal voice has a rate limit"),
+          "christian-writing-style references/informal.md, Personal voice has a rate limit"),
     Check("layout-announce", r"(?i)the rest of this section|the sections below|"
                              r"what the table cannot|each item gets|as (?:described|shown) below",
           "REWRITE",

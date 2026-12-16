@@ -1,6 +1,6 @@
-# Blog and informal register
+# Informal register
 
-For blog posts, tutorials, explanations, project documentation, READMEs, ADRs, emails, social media.
+For blog posts, tutorials, explanations, social media.
 
 Read this alongside the common foundation in SKILL.md. Nothing here licenses what the common foundation bans.
 
@@ -49,7 +49,7 @@ Mix short and medium sentences. Important thoughts get short sentences for empha
 
 Rhetorical questions as transitions: "Should we be concerned that deep 'learning' is not 'understanding'?"
 
-## Structure
+## Structure of a post
 
 1. **Opening hook.** Framing question, relatable scenario, or clear problem statement. Never throat-clearing. ("In the expression _machine learning_, are the machines actually learning anything?")
 2. **Roadmap.** Brief, natural overview of what's coming.

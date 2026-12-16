@@ -13,12 +13,13 @@ The registers below share one voice and differ in formality. Route first, read t
 | Register | Covers | Read |
 | --- | --- | --- |
 | Short snippets | Single-line comments, one-line docstrings, commit subject lines and bodies, PR titles, log messages, error strings, short field or type descriptions. Anything with room for at most two or three sentences | The common foundation and Short snippets below, and no reference file. **code-comments** for a comment or a docstring, **commit** for a commit body |
-| Blog and informal | Blog post, tutorial, explanation, README, ADR, project documentation, email, social media. Audience is practitioners, developers, or the general public. Prompts like "write a post about..." or "explain..." | `references/blog.md` |
+| Informal | Blog post, tutorial, explanation, social media. Audience is practitioners, developers, or the general public. Prompts like "write a post about..." or "explain..." | `references/informal.md` |
+| Technical | README, ADR, project documentation, email, PR description, a docstring past two or three sentences. The reader came to do a task: install, run, decide, review. Prompts like "fill in the README" or "write an ADR for..." | `references/technical.md` |
 | Academic and formal | Paper, review, abstract, dissertation chapter, submission. Mentions a journal, conference, or peer review. Audience is academic researchers or reviewers. Format needs a methods section, literature review, or PRISMA diagram. Prompts like "write a paper about..." or "draft a review of..." | `references/academic.md` |
-| Blended | A venue between the two. IEEE Potentials articles are journal-published and written for students, more accessible than a Springer paper and more structured than a blog post | Both reference files |
-| Presentation | Slide deck, talk, presenter's notes, a meeting walkthrough of a paper or project. Prompts like "make a presentation about..." or "put together slides for..." | `references/presentations.md`, and `references/blog.md` for presenter's notes |
+| Blended | A venue between academic and informal. IEEE Potentials articles are journal-published and written for students, more accessible than a Springer paper and more structured than a blog post | Both reference files |
+| Presentation | Slide deck, talk, presenter's notes, a meeting walkthrough of a paper or project. Prompts like "make a presentation about..." or "put together slides for..." | `references/presentations.md`, and `references/informal.md` for presenter's notes |
 
-In the blended register, take structure and citations from academic and tone from blog.
+In the blended register, take structure and citations from academic and tone from informal.
 
 **When in doubt:** ask.
 
@@ -95,7 +96,7 @@ A demonstrative that stands for the situation just described stays: "This is a l
 
 Christian shows. An argument built on experiments is laid out as **hypothesis, what was done to test it, the result in a scannable form, then the conclusion**. The same content written as flowing paragraphs is wrong for him even when it is accurate and well written.
 
-Three or more parallel items are table-shaped or list-shaped, never a run of paragraphs. Candidate explanations, options considered, eliminations, variants tested. Items that connect with "because" or "but" stay prose, where the connective is part of the reasoning (`references/blog.md`, Bullets vs. prose). Lead with a summary table as the scan layer. After it, each item gets only what the table could not state, usually the mechanism and the caveat.
+Three or more parallel items are table-shaped or list-shaped, never a run of paragraphs. Candidate explanations, options considered, eliminations, variants tested. Items that connect with "because" or "but" stay prose, where the connective is part of the reasoning (`references/informal.md`, Bullets vs. prose). Lead with a summary table as the scan layer. After it, each item gets only what the table could not state, usually the mechanism and the caveat.
 
 Do not announce that arrangement in the text. A table followed by per-item sections is self-evident.
 
@@ -136,7 +137,7 @@ A tail built on "X rather than Y" or "X, not Y" goes whatever this test says (No
 
 **Restatements go, conclusions stay.** A restatement repeats a fact already on the page. A conclusion asserts an inference the facts support but do not state. It stays: "Low recall is not a retrieval problem," after numbers showing the gap is ten times what retrieval moves. In results and decision documents the verdict is the deliverable, so when the call is close, keep it.
 
-Side commentary is not the same as personal voice, which `references/blog.md` calibrates for the blog register.
+Side commentary is not the same as personal voice, which `references/informal.md` calibrates for the informal register.
 
 ### What to avoid
 
@@ -169,7 +170,7 @@ The common foundation is the entire skill here. No hook, no roadmap, no progress
 
 **A snippet earns its place by stating a fact its context cannot.** The context is the code for a comment, the diff for a commit message, the stack trace for an error string. That fact is usually the constraint that shaped the work or the hazard it avoids. In a comment the rejected alternative goes, whatever the reasoning (**code-comments**, road not taken). The test while drafting: what would a reader who skipped it get wrong? If nothing, delete it. If one clause answers it, that clause is the whole snippet. A constraint that shaped the code and appears nowhere on the page is a missing comment.
 
-When a snippet still runs past two or three sentences after every sentence has earned its place (a module docstring, a long PR description), switch to the blog register for sentence construction. Its Structure and Formatting sections describe a post. A commit body is the exception. Its reader has the diff, so the body needs only what no comment can state. **commit** has the ceiling and the examples. Its check runs this scan on the body for you.
+When a snippet still runs past two or three sentences after every sentence has earned its place (a module docstring, a long PR description), switch to the technical register (`references/technical.md`). A commit body is the exception. Its reader has the diff, so the body needs only what no comment can state. **commit** has the ceiling and the examples. Its check runs this scan on the body for you.
 
 ---
 
@@ -179,7 +180,7 @@ The default is minimal intervention.
 
 - Fix what violates this skill. Leave what merely differs from how you would have written it.
 - Preserve his structure unless the structure is the problem. Raise a reordering of sections as a finding and leave the document alone.
-- Preserve the voice already on the page, including asides and reactions he wrote himself. The rate limit in `references/blog.md` governs what you add. What he already wrote stays.
+- Preserve the voice already on the page, including asides and reactions he wrote himself. The rate limit in `references/informal.md` governs what you add. What he already wrote stays.
 - After renaming a term or reframing a decision, scan the whole document for the old usage. Anything beyond a rename needs "Check what a pass left inconsistent" in **text-review**.
 
 A fix confined to a sentence or two goes in directly. Anything larger is a review, so switch to **text-review** and use its gate. Do not describe a large rewrite and apply it in the same turn.

@@ -96,7 +96,7 @@ Christian uses tables extensively, a distinctive pattern.
 
 ## Bullets vs. prose
 
-Same principle as the blog. Bullets appear in his published work for enumerated contributions, methodological steps, inclusion/exclusion criteria, lists of datasets or models, and limitation items. Bullets must not fragment a coherent argument.
+Same principle as the informal register. Bullets appear in his published work for enumerated contributions, methodological steps, inclusion/exclusion criteria, lists of datasets or models, and limitation items. Bullets must not fragment a coherent argument.
 
 ## Practical grounding
 

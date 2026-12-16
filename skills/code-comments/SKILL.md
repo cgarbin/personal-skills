@@ -81,7 +81,7 @@ Weak: "A markdown table only makes sense with its header row." True. It argues w
 
 Five lines is the upper bound for a comment. It is what a genuinely non-obvious constraint costs. Most comments state one fact and run one line.
 
-A module or class docstring has no such bound, because it introduces a file to someone who has read none of it. Past two or three sentences it becomes prose. **christian-writing-style**, Short snippets hands it to the blog register. Rules 1 through 9 still apply to every line of it.
+A module or class docstring has no such bound, because it introduces a file to someone who has read none of it. Past two or three sentences it becomes prose. **christian-writing-style**, Short snippets hands it to the technical register. Rules 1 through 9 still apply to every line of it.
 
 ## Where this fits
 

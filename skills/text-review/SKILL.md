@@ -8,7 +8,7 @@ description: >-
 
 How to review Christian's writing: what to examine, in what order, and how to present feedback. For voice, tone, sentence patterns, and formatting conventions, consult **christian-writing-style**.
 
-Always load **christian-writing-style** alongside this skill, plus the reference file for the register under review: `christian-writing-style/references/blog.md`, `christian-writing-style/references/academic.md`, or both for the blended register. Short snippets need no reference file. Load **code-comments** for a comment or a docstring, **commit** for a commit body. Several checks below cite rules that live only in those files.
+Always load **christian-writing-style** alongside this skill, plus the reference file for the register under review: `christian-writing-style/references/informal.md`, `christian-writing-style/references/technical.md`, `christian-writing-style/references/academic.md`, or academic and informal for the blended register. Short snippets need no reference file. Load **code-comments** for a comment or a docstring, **commit** for a commit body. Several checks below cite rules that live only in those files.
 
 ---
 
@@ -59,7 +59,7 @@ The most important layer. Elegant prose built on wrong claims is worse than clun
 - **Ambiguity and paragraph focus.** Two readings possible, or a modifier that could attach to two places. One idea per paragraph: split one covering two, merge consecutive ones making the same point.
 - **Decoding-step test.** Ask whether each precise word sits in the slot the thing itself belongs in (christian-writing-style, Name the concrete thing). Name the step the reader has to take, or it is not a finding. The sweep below runs this test over a manuscript.
 - **Paragraph-tail test.** Read the last sentence of each paragraph on its own and ask what it adds beyond the paragraph. Editorial close-outs are almost always final sentences. They are invisible while reading forward because they feel like the ending. Restatements go, conclusions stay (christian-writing-style, side commentary).
-- **Paragraph-opening test.** Read the first clause of each paragraph on its own. One opening on a reaction to the material is voice and belongs in the blog register. `references/blog.md` bans a second such opening in the same section, so flag every opening after the first.
+- **Paragraph-opening test.** Read the first clause of each paragraph on its own. One opening on a reaction to the material is voice and belongs in the informal register. `references/informal.md` bans a second such opening in the same section, so flag every opening after the first.
 - **Pointer test.** Flag every pointer whose nearest preceding noun is something else, and every one with no noun to find anywhere (christian-writing-style, Point at a noun). Concentrate on the pointers whose noun comes from an earlier sentence, since one resolved inside its own sentence is visible at a glance. The `pointer` check covers part of this ground only.
 
 - **Code-comment test.** Read each comment against the code it sits on and ask what a reader who skipped it would get wrong. Flag the ones where the answer is nothing. When the review covers comments or docstrings, read **code-comments** first. Its scan is the same script the mechanical scan runs.

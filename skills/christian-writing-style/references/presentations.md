@@ -2,7 +2,7 @@
 
 Defaults for building Christian's talks. Adapt each default to the talk at hand. The audience, the purpose of the meeting, and the material come first. When a default conflicts with the audience, the purpose, or the material, depart from it and say why in the reply.
 
-Read this alongside the common foundation in SKILL.md, which governs every sentence on a slide and in a presenter's note. Presenter's notes are spoken prose in the blog register (`references/blog.md`).
+Read this alongside the common foundation in SKILL.md, which governs every sentence on a slide and in a presenter's note. Presenter's notes are spoken prose in the informal register (`references/informal.md`).
 
 ## Shape of the talk
 
@@ -35,7 +35,7 @@ Read this alongside the common foundation in SKILL.md, which governs every sente
 
 ## Voice in presenter's notes
 
-On top of the blog register:
+On top of the informal register:
 
 - **Use "I" for a personal stance, credit, or an ask.**
 - **State limitations flatly, as compromises.** "We had to make some compromises... This one is hard to change."
