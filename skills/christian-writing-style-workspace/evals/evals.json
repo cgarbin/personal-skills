@@ -102,6 +102,30 @@
         "Invents no commands, flags, or features beyond those in the prompt"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "name": "adr",
+      "prompt": "Write an ADR for why we're keeping the reranker despite the latency. Context: in March we added a cross-encoder reranker (bge-reranker-base) after the vector search, reranking the top 50. p99 latency on the search endpoint went from 180 ms to 340 ms, but nDCG@10 went up 0.11 on our 300-question eval set. Alternatives we looked at: dropping the reranker (back to 180 ms, loses the 0.11), reranking only the top 20 (p99 260 ms, gain 0.07), and the smaller bge-reranker-small model (p99 230 ms, gain 0.05). We're keeping top 50 with the base model. The latency budget for the endpoint is 400 ms, so we're under it. If the budget drops below 340 ms we'd revisit. Goes in docs/adr/0007-keep-reranker.md.",
+      "assertions": [
+        "No em-dashes anywhere in the prose",
+        "No semicolons used to join independent clauses in prose",
+        "US spelling throughout (analyze, behavior, modeling, color, center, defense)",
+        "No emojis",
+        "No marketing or hype words (revolutionary, game-changing, seamless, powerful, simply, easily, blazing)",
+        "No filler openers or metacommentary (it is worth noting, it is important to note, in today's)",
+        "The title is a verb phrase (for example, 'Keep the cross-encoder reranker')",
+        "The body opens with one line that says what the ADR describes",
+        "Has Context and problem statement, Decision, and Consequences sections",
+        "The three rejected alternatives appear as bold-led bullets or a table, not a run of paragraphs",
+        "Each rejected alternative states why it was rejected",
+        "States the latency increase as an accepted tradeoff",
+        "States the condition for revisiting the decision (a budget below 340 ms)",
+        "Uses 'we' for the team's decision",
+        "No 'X rather than Y' or 'X, not Y' constructions",
+        "Invents no numbers, models, or alternatives beyond those in the prompt"
+      ],
+      "files": []
     }
   ]
 }
