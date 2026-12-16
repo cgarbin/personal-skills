@@ -29,6 +29,7 @@ import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import NamedTuple
 
 REPO = Path(__file__).resolve().parent.parent
 TIMEOUT_S = 300
@@ -73,13 +74,24 @@ def swapped_description(skill_md: Path, description: str | None):
         skill_md.write_text(original)
 
 
-def skills_invoked(query: str, cwd: str, skill: str) -> set[str]:
-    """Names passed to the Skill tool during one run, empty if none.
+class Session(NamedTuple):
+    skills: set[str]
+    errored: bool
+
+
+def skills_invoked(query: str, cwd: str, skill: str) -> Session:
+    """Names passed to the Skill tool during one run, and whether it errored.
 
     The run stops at the first call to `skill` or the first file edit,
     whichever comes first. Either way the answer is known, and the rest of
     the session would only do the task. The skill is meant to load before
     the first write, so a load after one counts as a miss.
+
+    A run that does not stop early is an error when its result message is
+    marked as one or never arrives, as after a crash. Such a run says nothing
+    about whether the skill would have loaded. A refusal is a miss, because
+    the model chose not to do the task. So is a timeout, which means
+    TIMEOUT_S seconds of work without a load or an edit.
     """
     # CLAUDECODE is unset so `claude -p` will nest inside a Claude Code
     # session. That check is there for interactive terminals, not subprocesses.
@@ -87,6 +99,7 @@ def skills_invoked(query: str, cwd: str, skill: str) -> set[str]:
            "--output-format", "stream-json", "--verbose"]
     found: set[str] = set()
     wrote = False
+    errored = True
 
     def walk(node) -> None:
         nonlocal wrote
@@ -108,27 +121,43 @@ def skills_invoked(query: str, cwd: str, skill: str) -> set[str]:
     # servers the session started.
     proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL, text=True,
+                            encoding="utf-8", errors="replace",
                             start_new_session=True)
-    timer = threading.Timer(TIMEOUT_S, stop, [proc])
+    timed_out = threading.Event()
+
+    def on_timeout() -> None:
+        timed_out.set()
+        stop(proc)
+
+    timer = threading.Timer(TIMEOUT_S, on_timeout)
     timer.start()
     try:
         for line in proc.stdout:
             try:
-                walk(json.loads(line))
+                message = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            walk(message)
+            if isinstance(message, dict) and message.get("type") == "result":
+                errored = (bool(message.get("is_error"))
+                           and message.get("stop_reason") != "refusal")
             if skill in found or wrote:
                 break
     finally:
         timer.cancel()
         stop(proc)
-    return found
+        proc.stdout.close()
+    stopped = skill in found or wrote or timed_out.is_set()
+    return Session(found, errored and not stopped)
 
 
 def stop(proc: subprocess.Popen) -> None:
-    """End the process group, with a few seconds to exit cleanly."""
-    if proc.poll() is not None:
-        return
+    """End the process group, with a few seconds to exit cleanly.
+
+    The group is signaled even after `claude` itself has exited. A process
+    it started can outlive it and keep the output pipe open. The read loop
+    then waits on that pipe until the process ends.
+    """
     with contextlib.suppress(ProcessLookupError, PermissionError):
         os.killpg(proc.pid, signal.SIGTERM)
     try:
@@ -139,7 +168,7 @@ def stop(proc: subprocess.Popen) -> None:
         proc.wait()
 
 
-def run_one(query: str, skill: str, fixture: Path | None) -> set[str]:
+def run_one(query: str, skill: str, fixture: Path | None) -> Session:
     """Run one query in its own directory, empty or a copy of the fixture.
 
     Each run gets its own copy because runs go in parallel, and one that edits
@@ -165,28 +194,30 @@ def measure(items: list[dict], skill: str, runs: int, workers: int,
             fixture: Path | None = None) -> dict:
     jobs = [item for item in items for _ in range(runs)]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        invoked = list(pool.map(lambda j: run_one(j["query"], skill, fixture), jobs))
+        sessions = list(pool.map(lambda j: run_one(j["query"], skill, fixture), jobs))
 
-    by_query: dict[str, list[set[str]]] = {}
-    for item, names in zip(jobs, invoked):
-        by_query.setdefault(item["query"], []).append(names)
+    by_query: dict[str, list[Session]] = {}
+    for item, session in zip(jobs, sessions):
+        by_query.setdefault(item["query"], []).append(session)
 
     results = []
     for item in items:
         seen = by_query[item["query"]]
-        hits = sum(1 for names in seen if skill in names)
+        ran = [s for s in seen if not s.errored]
+        hits = sum(1 for s in ran if skill in s.skills)
         others: dict[str, int] = {}
-        for names in seen:
-            for other in names - {skill}:
+        for s in ran:
+            for other in s.skills - {skill}:
                 others[other] = others.get(other, 0) + 1
-        rate = hits / len(seen)
+        rate = hits / len(ran) if ran else None
         results.append({
             "query": item["query"],
             "should_trigger": item["should_trigger"],
             "trigger_rate": rate,
             "runs": len(seen),
+            "errors": len(seen) - len(ran),
             "other_skills": others,
-            "pass": (rate >= 0.5) == item["should_trigger"],
+            "pass": rate is not None and (rate >= 0.5) == item["should_trigger"],
         })
 
     passed = sum(1 for r in results if r["pass"])
@@ -194,7 +225,8 @@ def measure(items: list[dict], skill: str, runs: int, workers: int,
         "skill_name": skill,
         "runs_per_query": runs,
         "summary": {"total": len(results), "passed": passed,
-                    "failed": len(results) - passed},
+                    "failed": len(results) - passed,
+                    "errored_runs": sum(r["errors"] for r in results)},
         "results": results,
     }
 
@@ -225,7 +257,7 @@ def main() -> None:
         sys.exit(f"Error: no SKILL.md at {skill_md}")
 
     # A Mac that sleeps mid-run drops the sessions' connections, and each
-    # session that fails on wake counts as a miss. caffeinate exits with us.
+    # session that fails on wake counts as an error. caffeinate exits with us.
     if shutil.which("caffeinate"):
         subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
 

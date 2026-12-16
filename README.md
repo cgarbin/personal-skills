@@ -154,6 +154,8 @@ A query that names a file needs the file to exist. Without it, the session stops
 
 A run stops at the first load of the skill or the first file edit. Either one settles the result.
 
+A run that ends in an error, or exits without a result as after a crash, is counted under `errors`. The trigger rate leaves those runs out, so an outage or a rate limit does not look like the skill failing to load. A query whose runs all errored has no rate and fails. A refusal or a 300-second timeout counts as a miss.
+
 To compare candidate descriptions, pass `--description`. The variant is written into the skill for the length of the run and restored afterward, because `claude -p` reads the skill from disk. Run variants one at a time, since they share that file. `skills/christian-writing-style-workspace/compare-descriptions.sh` shows an example.
 
 Keep the skill description concise. It is loaded into the coding agent's context in every session. A long one costs tokens whether or not the skill triggers.
