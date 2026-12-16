@@ -19,15 +19,20 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import os
 import re
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 TIMEOUT_S = 300
+WRITE_TOOLS = {"Edit", "Write", "NotebookEdit"}
 
 
 def replace_description(skill_md: str, description: str) -> str:
@@ -68,47 +73,99 @@ def swapped_description(skill_md: Path, description: str | None):
         skill_md.write_text(original)
 
 
-def skills_invoked(query: str, cwd: str) -> set[str]:
-    """Names passed to the Skill tool during one run, empty if none."""
+def skills_invoked(query: str, cwd: str, skill: str) -> set[str]:
+    """Names passed to the Skill tool during one run, empty if none.
+
+    The run stops at the first call to `skill` or the first file edit,
+    whichever comes first. Either way the answer is known, and the rest of
+    the session would only do the task. The skill is meant to load before
+    the first write, so a load after one counts as a miss.
+    """
     # CLAUDECODE is unset so `claude -p` will nest inside a Claude Code
     # session. That check is there for interactive terminals, not subprocesses.
     cmd = ["env", "-u", "CLAUDECODE", "claude", "-p", query,
            "--output-format", "stream-json", "--verbose"]
-    try:
-        out = subprocess.run(cmd, cwd=cwd, capture_output=True,
-                             text=True, timeout=TIMEOUT_S).stdout
-    except subprocess.TimeoutExpired:
-        return set()
-
     found: set[str] = set()
+    wrote = False
 
     def walk(node) -> None:
+        nonlocal wrote
         if isinstance(node, dict):
-            if node.get("type") == "tool_use" and node.get("name") == "Skill":
-                name = (node.get("input") or {}).get("skill")
-                if name:
-                    found.add(name)
+            if node.get("type") == "tool_use":
+                if node.get("name") == "Skill":
+                    name = (node.get("input") or {}).get("skill")
+                    if name:
+                        found.add(name)
+                elif node.get("name") in WRITE_TOOLS:
+                    wrote = True
             for value in node.values():
                 walk(value)
         elif isinstance(node, list):
             for value in node:
                 walk(value)
 
-    for line in out.splitlines():
-        try:
-            walk(json.loads(line))
-        except json.JSONDecodeError:
-            continue
+    # A process group of its own, so stopping the run also stops the MCP
+    # servers the session started.
+    proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, text=True,
+                            start_new_session=True)
+    timer = threading.Timer(TIMEOUT_S, stop, [proc])
+    timer.start()
+    try:
+        for line in proc.stdout:
+            try:
+                walk(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+            if skill in found or wrote:
+                break
+    finally:
+        timer.cancel()
+        stop(proc)
     return found
 
 
-def measure(items: list[dict], skill: str, runs: int, workers: int) -> dict:
-    # Run in an empty directory so no project context biases the model
-    # toward or away from the skill.
+def stop(proc: subprocess.Popen) -> None:
+    """End the process group, with a few seconds to exit cleanly."""
+    if proc.poll() is not None:
+        return
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(proc.pid, signal.SIGTERM)
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+
+
+def run_one(query: str, skill: str, fixture: Path | None) -> set[str]:
+    """Run one query in its own directory, empty or a copy of the fixture.
+
+    Each run gets its own copy because runs go in parallel, and one that edits
+    a fixture file would change what the others see. Without a fixture, a
+    query that names a file stops to ask where it is and never gets as far as
+    loading a skill.
+    """
     with tempfile.TemporaryDirectory() as cwd:
-        jobs = [item for item in items for _ in range(runs)]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
-            invoked = list(pool.map(lambda j: skills_invoked(j["query"], cwd), jobs))
+        if fixture:
+            shutil.copytree(fixture, cwd, dirs_exist_ok=True)
+            setup = Path(cwd) / "setup.sh"
+            if setup.exists():
+                # Removed before it runs, so the git history it builds
+                # does not include it.
+                script = setup.read_text()
+                setup.unlink()
+                subprocess.run(["bash", "-c", script], cwd=cwd, check=True,
+                               capture_output=True)
+        return skills_invoked(query, cwd, skill)
+
+
+def measure(items: list[dict], skill: str, runs: int, workers: int,
+            fixture: Path | None = None) -> dict:
+    jobs = [item for item in items for _ in range(runs)]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        invoked = list(pool.map(lambda j: run_one(j["query"], skill, fixture), jobs))
 
     by_query: dict[str, list[set[str]]] = {}
     for item, names in zip(jobs, invoked):
@@ -155,6 +212,10 @@ def main() -> None:
     ap.add_argument("--skill-md", type=Path,
                     help="path to the SKILL.md to rewrite when --description "
                          "is given (default: skills/<skill>/SKILL.md)")
+    ap.add_argument("--fixture", type=Path,
+                    help="directory to copy into each run's working directory, "
+                         "for queries that name files; a setup.sh in it runs "
+                         "after the copy")
     args = ap.parse_args()
 
     items = json.loads(args.eval_set.read_text())
@@ -163,8 +224,13 @@ def main() -> None:
     if args.description and not skill_md.is_file():
         sys.exit(f"Error: no SKILL.md at {skill_md}")
 
+    # A Mac that sleeps mid-run drops the sessions' connections, and each
+    # session that fails on wake counts as a miss. caffeinate exits with us.
+    if shutil.which("caffeinate"):
+        subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+
     with swapped_description(skill_md, args.description):
-        out = measure(items, args.skill, args.runs, args.workers)
+        out = measure(items, args.skill, args.runs, args.workers, args.fixture)
 
     if args.description:
         out["description_tested"] = args.description

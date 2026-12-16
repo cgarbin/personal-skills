@@ -34,7 +34,7 @@ run() {
     shift
     echo "### $name ###"
     python3 "$REPO/scripts/trigger-eval.py" christian-writing-style "$EVAL_SET" \
-        "$RUNS" "$@" > "$W/trigger-$name.json"
+        "$RUNS" --fixture "$W/trigger-fixture" "$@" > "$W/trigger-$name.json"
     python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['summary'])" \
         "$W/trigger-$name.json"
 }

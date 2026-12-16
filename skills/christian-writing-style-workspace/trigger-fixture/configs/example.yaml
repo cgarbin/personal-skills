@@ -1,0 +1,6 @@
+corpus:
+  path: ./corpus
+retriever: bm25
+index_format: 1
+k: 10
+report: report.json

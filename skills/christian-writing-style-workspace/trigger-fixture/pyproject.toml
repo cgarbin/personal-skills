@@ -1,0 +1,8 @@
+[project]
+name = "eval-harness"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = ["pyyaml", "rank-bm25"]
+
+[project.scripts]
+eval-harness = "eval_harness.cli:main"

@@ -131,6 +131,7 @@ Eval files live in `skills/<skill-name>-workspace/`, a sibling of the skill. Inp
 ```text
 skills/<skill-name>-workspace/
   trigger-eval.json       # does the skill trigger? committed
+  trigger-fixture/        # repo the trigger queries run in, committed
   evals/evals.json        # does it behave? committed
   evals/fixtures/         # files the behavioral evals work on, committed
   iteration-N/            # run outputs, ignored
@@ -148,6 +149,10 @@ skills/<skill-name>-workspace/
 Each query runs `claude -p` against the installed skill, so other skills compete for it the same way they do in a real session. The output reports a trigger rate per query and names the other skills that fired.
 
 Use at least five runs per query. At three, a query at 0.33 versus 0.67 is one run flipping results. That noise is easy to mistake for a real regression.
+
+A query that names a file needs the file to exist. Without it, the session stops to ask where the file is and never gets as far as loading a skill. Pass `--fixture <dir>` to copy a directory into each run's working directory. A `setup.sh` in it runs after the copy to build what a copy cannot, such as a branch with a diff to describe.
+
+A run stops at the first load of the skill or the first file edit. Either one settles the result.
 
 To compare candidate descriptions, pass `--description`. The variant is written into the skill for the length of the run and restored afterward, because `claude -p` reads the skill from disk. Run variants one at a time, since they share that file. `skills/christian-writing-style-workspace/compare-descriptions.sh` shows an example.
 
