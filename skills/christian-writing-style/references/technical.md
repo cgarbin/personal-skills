@@ -32,7 +32,7 @@ These documents take no opening hook, no roadmap, no rhetorical questions, and n
 - A lead-in sentence before a block says what the block does: "Run the following commands to set up the Python environment."
 - In a numbered list of steps, the command leads and its purpose follows a colon: "`./preprocess/get_docs.sh docs`: Copy the documentation XML files..."
 - Comments inside a block label platform variants and expected results: `# Linux, Mac, GitBash`, `# Should display 3.9 or newer`.
-- Show the expected result when the reader needs it to confirm the step worked: "`docker ps` should show two new containers running."
+- Show the expected result when the reader needs it to confirm the step worked: "`docker ps` should show two new containers running." The check uses a command the user or the code gives. Without one, leave the check out.
 
 ## Formatting
 

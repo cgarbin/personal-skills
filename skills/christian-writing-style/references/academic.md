@@ -71,7 +71,7 @@ Before:
 
 After:
 
-> Concept recall is low in all three models, as shown in Table [ref]. However, this number cannot be interpreted as "the models have failed" because it is confounded with the task. Most of the concepts that the models miss were never in their input, which is a property of the task. Of the concepts that were there, the models produce about a third, which is a property of the models. This section separates the two properties and characterizes the property of the models.
+> Concept recall is low in all three models, as shown in Table [ref]. However, this number cannot be interpreted as "the models have failed" because it is confounded with the task. Most of the concepts that the models miss were never in their input, which is a property of the task. Of the concepts that were there, the models produce about a third, which is a property of the models. This section characterizes the property of the models.
 
 **Apply the differences below to your own paragraph. Do not reuse this example's wording.** A results paragraph with no two-way confound to separate should look nothing like this one.
 
@@ -79,8 +79,8 @@ After:
 2. **Names the confound.** One clause with a defined term replaces three sentences of framing.
 3. **Quotes the wrong reading and rejects it** ("cannot be interpreted as 'the models have failed'") instead of half-asserting it and then retracting.
 4. **Keeps the plural.** The before opens on "these models" and slips to "the model's input."
-5. **Stops one clause earlier.** The dropped clause was also inaccurate: the section tests alternative explanations for the gap.
-6. **Names what it separates.** "The two" and "the second" send the reader back to rebuild both properties. The after names them.
+5. **Keeps one signpost clause.** The before has three. Its last clause was also inaccurate: the section tests alternative explanations for the gap.
+6. **Names what it characterizes.** "The second" sends the reader back to work out which property is meant. The after names it.
 
 The second paragraph is gone entirely. Per-model trend qualifiers belong in the table caption or in the section that owns the trend. Under the opening claim they bury it.
 
