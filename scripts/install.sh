@@ -365,10 +365,11 @@ show_changelog() {
 # ── CLAUDE.md ──────────────────────────────────────────────────────────
 
 # install_claude_md
-#   Symlinks <repo>/agents-md/AGENTS.md → CLAUDE_MD_TARGET, but only when
-#   nothing is there yet. Unlike a skill folder, the global CLAUDE.md is a
-#   file the machine may already own, so install never replaces what it
-#   finds, not even a symlink it did not create.
+#   Symlinks <repo>/agents-md/AGENTS.md → CLAUDE_MD_TARGET. Unlike a skill
+#   folder, the global CLAUDE.md is a file the machine may already own, so
+#   install leaves whatever it finds there alone. The one exception is a
+#   broken link into this repo, which is what moving or renaming the source
+#   file leaves behind.
 #   The link keeps the name CLAUDE.md because Claude Code reads AGENTS.md
 #   only in project directories. At the user level it loads
 #   ~/.claude/CLAUDE.md and ignores an AGENTS.md in ~/.claude/.
@@ -386,7 +387,11 @@ install_claude_md() {
     fi
 
     # -e follows the link, so a dangling symlink reads as absent. -L catches it.
-    if [[ -e "$CLAUDE_MD_TARGET" || -L "$CLAUDE_MD_TARGET" ]]; then
+    if [[ -L "$CLAUDE_MD_TARGET" && ! -e "$CLAUDE_MD_TARGET" &&
+          "$(readlink "$CLAUDE_MD_TARGET")" == "$REPO_DIR/"* ]]; then
+        echo "  update    CLAUDE.md (replacing a broken link into this repo)"
+        rm "$CLAUDE_MD_TARGET"
+    elif [[ -e "$CLAUDE_MD_TARGET" || -L "$CLAUDE_MD_TARGET" ]]; then
         echo "  skip      CLAUDE.md ($CLAUDE_MD_TARGET already exists)"
         echo "            Remove it and re-run if you want to use this repo's copy."
         return 0
